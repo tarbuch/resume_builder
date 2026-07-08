@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATS Resume Builder</title>
+<!-- Common Styles -->
+<link rel="stylesheet" href="styles/common.css">
+<!-- Dynamic Resume Styles -->
+<link rel="stylesheet" href="styles/resume.css">
+<style>
+  /* Template Gallery Specific Styles */
+  .template-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 16px;
+    background: #fdfdfd;
+    border-bottom: 1px solid var(--ui-border);
+  }
+  .template-card {
+    border: 1px solid var(--ui-border);
+    border-radius: 6px;
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .template-card:hover {
+    border-color: var(--ui-accent);
+    box-shadow: 0 4px 12px rgba(5,99,193,0.1);
+  }
+  .template-card.active {
+    border-color: var(--ui-accent);
+    background: #f4f8fd;
+    box-shadow: 0 0 0 1px var(--ui-accent);
+  }
+  .template-thumb {
+    width: 100%;
+    height: 120px;
+    background: #eee;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .template-name {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+  .template-ats {
+    font-size: 10px;
+    background: #e6f4ea;
+    color: #137333;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: bold;
+  }
+  .gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: var(--ui-panel);
+    border-bottom: 1px solid var(--ui-border);
+    cursor: pointer;
+  }
+  .gallery-header h2 { margin: 0; font-size: 14px; }
+  .field-error { border-color: #d93025 !important; }
+  .error-text { color: #d93025; font-size: 11px; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+  <!-- ============ APP HEADER ============ -->
+  <header class="app-header">
+    <div class="app-header-left">
+      <h1>ATS Resume Builder</h1>
+      <div class="header-controls">
+        <label>Profile:
+          <select id="profileSelector"></select>
+        </label>
+        <button id="newProfileBtn" class="btn btn-icon" title="Duplicate/Create New Profile">+</button>
+        <button id="renameProfileBtn" class="btn btn-icon" title="Rename Profile">✎</button>
+        <button id="deleteProfileBtn" class="btn btn-icon" style="color: #d93025;" title="Delete Profile">🗑</button>
+      </div>
+    </div>
+    
+    <div class="app-header-actions">
+      <button id="undoBtn" class="btn btn-secondary btn-icon" title="Undo" disabled>↩</button>
+      <button id="redoBtn" class="btn btn-secondary btn-icon" title="Redo" disabled>↪</button>
+      
+      <span class="divider"></span>
+      
+      <input type="file" id="importJsonInput" accept=".json" style="display: none;">
+      <button id="importBtn" class="btn btn-secondary">Import JSON</button>
+      <button id="exportJsonBtn" class="btn btn-secondary">Export JSON</button>
+      
+      <span class="divider"></span>
+      
+      <button id="resetBtn" class="btn btn-secondary">Reset</button>
+      <div class="dropdown">
+        <button class="btn btn-primary dropbtn">Export PDF ▾</button>
+        <div class="dropdown-content">
+          <a href="#" id="exportPrintBtn">Browser Print (ATS Safe)</a>
+          <a href="#" id="exportHqBtn">High Quality PDF</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ WARNING BANNER ============ -->
+  <div id="overflowWarning" class="warning-banner" style="display: none;">
+    <span>⚠️ Resume exceeds one page length. Some content may be cut off during printing.</span>
+    <button id="autoFitBtn" class="btn btn-sm btn-primary">Auto Fit to Page</button>
+  </div>
+
+  <main class="app-body">
+
+    <!-- ============ LEFT PANEL: EDITABLE FORM ============ -->
+    <section class="form-panel" aria-label="Resume editor form">
+      
+      <!-- Template Gallery -->
+      <div class="gallery-header" id="galleryToggle">
+        <h2>Templates Gallery</h2>
+        <span id="galleryIcon">▼</span>
+      </div>
+      <div id="templateGallery" class="template-gallery" style="display: none;">
+        <!-- Injected via UI.js -->
+      </div>
+
+      <div class="form-panel-header">
+        <h2>Content Sections</h2>
+        <button id="toggleAllBtn" class="btn btn-sm btn-secondary">Collapse All</button>
+      </div>
+      
+      <!-- Editor sections will be injected here via drag-drop and UI modules -->
+      <div id="editorSections" class="editor-sections">
+      </div>
+
+    </section>
+
+    <!-- ============ RIGHT PANEL: LIVE PREVIEW ============ -->
+    <section class="preview-panel" aria-label="Resume preview">
+      <div class="preview-container">
+        <!-- The actual resume document -->
+        <div id="resumePageWrapper">
+          <!-- The resume itself will be injected here. It has the ID resumePage -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ LIBRARIES ============ -->
+  <!-- html2canvas: exposes window.html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- jsPDF: exposes window.jspdf.jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+  <!-- ============ APP MODULES ============ -->
+  <script src="js/utils.js"></script>
+  <script src="js/validator.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="templates/registry.js"></script>
+  <script src="templates/core.js"></script>
+  <script src="templates/template1.js"></script>
+  <script src="templates/template2.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/drag-drop.js"></script>
+  <script src="js/pdf-export.js"></script>
+  <script src="js/main.js"></script>
+  
+</body>
+</html>

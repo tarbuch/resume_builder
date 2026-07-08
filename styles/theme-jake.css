@@ -1,0 +1,128 @@
+/* =========================================================
+   Theme: Jake Ryan (Template 2)
+   Strictly B&W, Times New Roman
+   ========================================================= */
+
+:root {
+  --theme-black: #000000;
+  --theme-font-scale: 1;
+}
+
+.resume-page.template-template2 {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  padding: 12.7mm 12.7mm; /* 0.5 inch margins standard for this template */
+  box-shadow: 0 0 0 1px var(--ui-border, #e1e4e8), 0 8px 24px rgba(0,0,0,0.08);
+  font-family: "Times New Roman", Georgia, Times, serif;
+  color: var(--theme-black);
+  font-size: calc(11pt * var(--theme-font-scale));
+  line-height: 1.15;
+}
+
+/* Base resets inside the resume */
+.resume-page.template-template2 p,
+.resume-page.template-template2 h2,
+.resume-page.template-template2 ul {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Header ---- */
+.template2-header {
+  text-align: center;
+  margin-bottom: calc(8pt * var(--theme-font-scale));
+}
+
+.template2-name {
+  font-size: calc(24pt * var(--theme-font-scale));
+  font-weight: normal; /* Jake Ryan's name is actually normal weight, just large */
+  margin: 0 0 2pt;
+}
+
+.template2-contact {
+  font-size: calc(11pt * var(--theme-font-scale));
+}
+
+.template2-contact a {
+  color: var(--theme-black); /* No colors! */
+  text-decoration: underline;
+}
+
+.template2-contact .sep {
+  margin: 0 6px;
+}
+
+/* ---- Sections ---- */
+.template2-section { 
+  margin-top: calc(8pt * var(--theme-font-scale)); 
+}
+
+.template2-section-title {
+  text-align: left; /* Left aligned! */
+  font-weight: normal;
+  font-size: calc(12pt * var(--theme-font-scale));
+  text-transform: uppercase;
+  font-variant: small-caps; /* Matches the typical Jake Ryan look */
+  margin: 0 0 1pt;
+}
+
+.template2-section-rule {
+  border: none;
+  border-top: 1px solid var(--theme-black);
+  margin: 0 0 4pt;
+}
+
+/* ---- Simple text blocks (Summary, Certs) ---- */
+.template2-text {
+  font-size: calc(11pt * var(--theme-font-scale));
+  margin: 0;
+  text-align: left;
+}
+
+/* ---- Skills ---- */
+.template2-skills-line {
+  margin: 0 0 2pt;
+  font-size: calc(11pt * var(--theme-font-scale));
+  padding-left: 8pt; /* slight indent */
+}
+.template2-skills-line b { font-weight: 700; }
+
+/* ---- Entries (Experience, Projects, Education) ---- */
+.template2-entry { 
+  margin-bottom: calc(6pt * var(--theme-font-scale)); 
+}
+.template2-entry:last-child { margin-bottom: 0; }
+
+.template2-entry-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: calc(11pt * var(--theme-font-scale));
+}
+
+.template2-item-title { font-weight: 700; }
+.template2-item-subtitle { font-style: italic; }
+.template2-item-right-top { text-align: right; }
+.template2-item-right-bottom { text-align: right; font-style: italic; }
+
+.template2-bullets {
+  margin: 2pt 0 0;
+  padding-left: 20pt;
+  list-style-type: disc;
+}
+
+.template2-bullets li {
+  font-size: calc(11pt * var(--theme-font-scale));
+  margin-bottom: 1pt;
+  padding-left: 2pt;
+}
+
+/* Custom layout for projects where tech is on the same line */
+.template2-project-title-row {
+  display: flex;
+  justify-content: space-between;
+}
+.template2-project-tech {
+  font-style: italic;
+}
